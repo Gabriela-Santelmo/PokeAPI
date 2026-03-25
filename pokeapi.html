@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Teste PokéAPI</title>
+    </head>
+
+    <body>
+        <h1>Teste PokéAPI</h1>
+        <pre>Clique no F12 e acesse a opção console</pre>
+        <button onclick="buscarPokemon()">Clique aqui para o teste</button>
+
+        <script>
+            async function buscarPokemon() {
+                try{
+                    const url = "https://pokeapi.co/api/v2/pokemon-species/aegislash";
+                    const response = await fetch(url);
+                    const data = await response.json();
+
+                    console.log("Dados recebidos:");
+                    console.log(data);
+                    console.log("Nome:", data.name);
+                    console.log("ID:", data.id);
+                    console.log("Cor:", data.color.name);
+                } 
+                catch (erro) {
+                    console.error("Erro:", erro);
+                }
+            }
+        </script>
+    </body>
+</html>
